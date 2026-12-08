@@ -51,7 +51,8 @@
 | `s16-prefill-auto` | `--prefill auto` | 154.31 | 2,929 | 261 | 27.4 | 41.5* | 0.778 | **REJECTED** (inside noise vs `4096`) |
 | `s17-ple-mmap` | `--ple-io mmap` (vs default `direct`) | 154.66 | **504.3** | 269 | 26.4 | 41.9* | 0.769 | **REJECTED (trap)** — -83% cold prefill regression! Keep `direct` |
 | `s19-pcie-030` | `pcie_frac = 0.30` | 152.92 | 2,890 | 259 | 25.4 | 42.0* | 0.760 | **REJECTED** (+1% borderline noise vs default `0.55`) |
-| **`s18-vram-res128` (`best-strata-config.json`)** | **`--vram-reserve-mib 128 --kv-grow` + Full Qualification** | **151.9–157.7** *(code **162.0–169.5**)* | **2,818–2,926** *(15K: **4,033**, 28K: **4,176**)* | 235–246 | **24.4–28.4** | ~16.3 RAM + ~11.1 VRAM | **0.771–0.781** | **QUALIFIED STRATA CHAMPION** — 3,892 experts in VRAM (**90.5–94.7% hit!**), **3/3** needles at 15.2K & 27.6K! |
+| **`s18-vram-res128` (`best-strata-config.json`)** | **`--vram-reserve-mib 128 --kv-grow` + Full Qualification** | **151.9–157.7** *(code **162.0–169.5**)* | **2,818–2,926** *(15K: **4,033**, 28K: **4,176**)* | 235–246 | **24.4–28.4** | ~16.3 RAM + ~11.1 VRAM | **0.771–0.781** | **QUALIFIED STRATA CHAMPION (32K)** — 3,892 experts in VRAM (**90.5–94.7% hit!**), **3/3** needles at 15.2K & 27.6K! |
+| **`s20-strata-256k`** | **`best-strata.json` bumped to `--max-context 262144` (256K)** | 136.3 *(1 rep)* / **32.0 @ 217K** | 2,682 *(217K: **3,057** in 70.9 s)* | 223.6 | 28.0 | ~16.3 RAM + ~11.6 VRAM | 0.829 | **QUALIFIED 256K PROFILE** — 3,599 experts in VRAM (87%+ hit), **3/3** exact needles at **216,629** tokens! |
 
 *\*Note: Windows `mem_probe.py` `PrivateMemorySize64 + nvidia-smi` double-counts ~11 GiB CUDA commit (~41 GiB reported = ~16.3 GiB actual RAM + ~11 GiB actual VRAM).*
 

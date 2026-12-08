@@ -19,6 +19,7 @@ Systematic, noise-controlled hill-climbing of **Alibaba's `Qwen4-35B-A3B` (`UD-I
 | **Cold prefill (`~4K`, 2,810 tok)** | 501.5 tok/s | 951.2–989.6 tok/s *(+90–97%)* | 2,824.6–2,933.5 tok/s | **2,817.7–3,037.1 tok/s** | Unique cold prompt, `temp=0.0`, real server `prompt_tokens` |
 | **15.2K cold prefill (TTFT)** | — | 1,339.7 tok/s (11.3 s) | 3,858.6 tok/s (3.9 s) | **4,032.5 tok/s (`3.8 s`)** | Cold needle-in-a-haystack document (15,179 real tokens) |
 | **27.6K cold prefill (TTFT)** | — | 1,452.1 tok/s (19.0 s) | 3,964.7 tok/s (7.0 s) | **4,176.2 tok/s (`6.6 s`)** | Cold needle-in-a-haystack document (27,626 real tokens) |
+| **216.6K cold prefill (256K ctx)** | — | — | — | **3,056.8 tok/s (`70.9 s`)** | Cold needle doc at 256K (`--max-context 262144 --kv-grow`), decode **32.0 tok/s**, **3/3 needles!** |
 | **Long-ctx decode (`15.2K` / `27.6K`)** | — | 59.25 / 54.11 tok/s | 99.57 / 128.59 tok/s | **99.76 / 129.49 tok/s** | Generation immediately following cold long-context prefill |
 | **Needle retrieval (`15.2K` & `27.6K`)** | — | **3/3 & 3/3** | **3/3 & 3/3** | **3/3 & 3/3** | Exact match on 3 random 8-char codes at 25% / 50% / 75% depth |
 | **Short prompt TTFT** | 362 ms | 366–389 ms | 215–228 ms | **235–246 ms** | Warm short completion |
