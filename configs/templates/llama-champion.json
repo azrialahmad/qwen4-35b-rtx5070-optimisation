@@ -1,0 +1,45 @@
+{
+  "name": "llama-champion",
+  "base_url": "http://127.0.0.1:8080",
+  "model": "qwen4-35b-a3b",
+  "launch": [
+    "<REPO_ROOT>\\bin\\llama-b13045\\llama-server.exe",
+    "-m", "<REPO_ROOT>\\models\\Qwen4-35B-A3B-UD-IQ4_XS\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "--alias", "qwen4-35b-a3b",
+    "--host", "127.0.0.1",
+    "--port", "8080",
+    "-c", "32768",
+    "--fit", "off",
+    "-ngl", "99",
+    "--n-cpu-moe", "23",
+    "-ctk", "q8_0",
+    "-ctv", "q8_0",
+    "-ctkd", "q8_0",
+    "-ctvd", "q8_0",
+    "--spec-draft-n-ubatch", "64",
+    "-ub", "1024",
+    "-b", "4096",
+    "-t", "7",
+    "-tb", "7",
+    "--load-mode", "mmap",
+    "--lazy-mode", "on",
+    "-np", "1",
+    "--spec-type", "draft-mtp",
+    "--spec-draft-n-max", "2"
+  ],
+  "health_timeout_s": 300,
+  "concurrency": 1,
+  "prefill_lengths": [4096],
+  "extra_body": {
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "temperature": 0.6,
+  "memory": {
+    "cap_gib": 34,
+    "probe": ["uv", "run", "scripts/mem_probe.py", "llama-server.exe", "total"],
+    "interval_s": 3
+  },
+  "require_ac": true
+}

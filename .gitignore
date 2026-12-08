@@ -1,0 +1,20 @@
+# Binaries, model weights, and prepared engine caches (multi-GB)
+bin/
+models/
+strata-data/
+logs/
+
+# Machine-local absolute-path experiment configs (portable templates live in configs/templates/)
+configs/*.json
+configs/strata-profiles/*.json
+best-config.json
+best-strata-config.json
+ledger.jsonl
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db
+.env

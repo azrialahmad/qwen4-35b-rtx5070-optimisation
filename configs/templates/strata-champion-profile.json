@@ -1,0 +1,30 @@
+{
+  "exe": "component:strata-q4-lite",
+  "args": [
+    "--pack", "<REPO_ROOT>\\strata-data\\packs\\qwen4-35b-a3b-ud-iq4_xs",
+    "--native", "<REPO_ROOT>\\strata-data\\models\\qwen4-35b-a3b\\prepared\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+    "--native-dense-gguf", "<REPO_ROOT>\\strata-data\\models\\qwen4-35b-a3b\\prepared\\UD-IQ4_XS\\trunk40-UD-IQ4_XS.gguf",
+    "--ple-gguf", "<REPO_ROOT>\\models\\Qwen4-35B-A3B-UD-IQ4_XS\\UD-IQ4_XS\\Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--expert-profile", "<REPO_ROOT>\\strata-data\\models\\qwen4-35b-a3b\\prepared\\UD-IQ4_XS\\expert-profile-40x256.bin",
+    "--expert-cache", "auto",
+    "--prefill", "4096",
+    "--kv", "int8",
+    "--spec", "2",
+    "--max-context", "32768",
+    "--vram-reserve-mib", "128",
+    "--kv-grow"
+  ],
+  "cwd": "<REPO_ROOT>\\bin\\strata",
+  "tokenizer": "<REPO_ROOT>\\strata-data\\packs\\qwen4-35b-a3b-ud-iq4_xs\\tokenizer",
+  "model_name": "qwen4-35b-a3b-ud-iq4_xs",
+  "arch": "qwen4exp_q4_lite",
+  "port": 8080,
+  "drafting": "off",
+  "effort": "high",
+  "thinking": "on",
+  "qwen4_mtp": "<REPO_ROOT>\\strata-data\\models\\qwen4-35b-a3b\\prepared\\UD-IQ4_XS\\mtp-rt",
+  "qwen4_mtp_mode": "on",
+  "qwen4_mtp_spec": 3,
+  "gpu": 0,
+  "open_browser": false
+}
