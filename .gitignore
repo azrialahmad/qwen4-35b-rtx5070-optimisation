@@ -9,7 +9,7 @@ configs/*.json
 configs/strata-profiles/*.json
 best-config.json
 best-strata-config.json
-ledger.jsonl
+/ledger.jsonl
 
 # Python / OS noise
 __pycache__/
