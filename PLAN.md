@@ -5,7 +5,7 @@
 - **Metrics:** `c1_decode` (primary, median of 6 fixed prompts, server usage tokens), `prefill_4096` (cold), `ttft_short_ms`, `startup_s`, `mem_peak_gib` (Private RAM + GPU VRAM).
 - **Engine:** `llama.cpp b13045` (`version: 1.1.1-dev`, commit `330e9e899`, CUDA 13.5 x64).
 - **Model:** `unsloth/Qwen4-35B-A3B-GGUF` (`UD-IQ4_XS`, 2-shard with `IQ4_NL` Engram).
-- **Hardware:** RTX 5070 12 GB (620.8 GB/s measured D2D, 64.9 TFLOPS FP16) + Ryzen 7 5700X3D + 32 GB DDR4-2666 (35.8 GB/s measured; kit rated DDR4-3600) + K7000-2TB NVMe.
+- **Hardware:** RTX 5070 12 GB (620.8 GB/s measured D2D, 64.9 TFLOPS FP16) + Ryzen 7 5700X3D + 32 GB DDR4-2666 (35.8 GB/s measured; DDR4-3200 low-CL XMP kit) + K7000-2TB NVMe.
 - **Thinking mode:** `enable_thinking: false`, `temperature: 0.6` for A/B hill-climb; `temperature: 0.0` for cold prefill and long-context needle retrieval gates.
 
 ## Experiment Ledger
@@ -62,7 +62,7 @@
   - Long-context cold prefill: `1,340 / 1,452` (`llama.cpp`) → `3,859 / 3,965` (stock Strata) → **`4,033 / 4,176 tok/s`** (tuned Strata — **6.6 s** for 27,626 tokens, **3/3 exact needles!**)
 - **What limits further gains:**
   1. **12 GB VRAM cap:** At `--vram-reserve-mib 128 --kv-grow`, 3,892 of 10,240 experts sit in 6.18 GiB VRAM (90.5–94.7% hit rate). The remaining ~5–9% cache misses traverse DDR4-2666 + PCIe 4.0 x16.
-  2. **Host RAM bandwidth (DDR4-2666 = 35.8 GB/s):** Enabling BIOS **DOCP 3600** remains the top free hardware lever (~+5–10% on Strata's remaining CPU misses, ~+20–30% on `llama.cpp`).
+  2. **Host RAM bandwidth (DDR4-2666 = 35.8 GB/s):** Enabling BIOS **DOCP 3200** (+20% bandwidth + tighter CL) remains the top free hardware lever (~+15–20% on `llama.cpp`, small boost on Strata's remaining ~5–9% CPU misses).
   3. **Model format:** Switching from `UD-IQ4_XS` GGUF to Strata's native `Compact.strata` (10.7 GiB, 2.13 bpw QAT — fits ~100% of experts in 12 GB VRAM) would push even higher tok/s at a quality trade (89.3% vs ~96%+ match).
 
 ## STATUS — Plateau Reached
@@ -76,5 +76,5 @@
   1. **Host RAM bandwidth (DDR4-2666 = 35.8 GB/s measured):** 23 of 41 MoE layers sit in system RAM. Every MTP verify step reads ~0.62 GB of routed experts across DDR4-2666 (~17.3 ms/step bandwidth floor).
   2. **12 GB VRAM cap:** Moving more than 18 MoE layers onto the RTX 5070 leaves <300 MiB for Windows DWM and triggers WDDM Shared GPU Memory spill over PCIe.
 - **Ranked remaining levers (out of software-config scope):**
-  1. **Enable DOCP / XMP in BIOS (DDR4-2666 → DDR4-3600):** Your RAM (`16GF2X08QFHH36-135-K`) is rated 3600 MT/s. Expected payoff: **+20–30% decode tok/s** (~65–72 tok/s median, ~75–85 tok/s on code) at zero cost.
+  1. **Enable DOCP / XMP in BIOS (DDR4-2666 → DDR4-3200 low-CL):** Your RAM (`16GF2X08QFHH36-135-K`) is a DDR4-3200 low-CL XMP kit currently running at 2666 JEDEC. Expected payoff: **+15–20% decode tok/s** on `llama.cpp` (~63–67 tok/s median) at zero cost.
   2. **Lower quant (`UD-Q3_K_XL` or `UD-Q2_K_XL`):** Fits 2–5 more MoE layers onto the RTX 5070 for +10–20% speed, trading coding/reasoning quality.

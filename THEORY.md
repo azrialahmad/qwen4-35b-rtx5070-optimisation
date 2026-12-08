@@ -8,9 +8,9 @@ Measured via `scripts/hw_probe.py` (no spec-sheet estimates):
   - **Measured D2D VRAM copy bandwidth:** **620.81 GB/s** (92.4% of 672 GB/s spec)
   - **Measured FP16 Tensor Core GEMM (FP32 accum):** **62.08 TFLOPS** (4096³), **64.87 TFLOPS** (8192³) at 2842 MHz / 41°C
 - **CPU:** AMD Ryzen 7 5700X3D (8C / 16T, 96 MB L3 3D V-Cache)
-- **Host RAM:** 32 GB DDR4 (`16GF2X08QFHH36-135-K`, rated 3600 MT/s, currently running 2666 MT/s JEDEC)
+- **Host RAM:** 32 GB DDR4 (`16GF2X08QFHH36-135-K`, DDR4-3200 low-CL XMP kit, currently running 2666 MT/s JEDEC)
   - **Measured copy bandwidth (512 MiB buffer > L3):** **35.82 GB/s** (1T) / **33.66 GB/s** (8T)
-  - *Note:* Enabling DOCP/XMP to 3600 MT/s in BIOS would raise host RAM bandwidth by ~35% (~48 GB/s).
+  - *Note:* Enabling DOCP/XMP to 3200 MT/s in BIOS would raise host RAM bandwidth by ~20% (~43 GB/s).
 - **Storage:** `K7000-2TB` NVMe SSD (PCIe 4.0) — hosts model + lazy-mmap'd Engram table.
 
 ## 2. Exact Checkpoint Tensor Breakdown (`Qwen4-35B-A3B-UD-IQ4_XS`)
@@ -40,7 +40,7 @@ Assuming ~15 routed-expert layers (including `blk.40` MTP!) fit on the RTX 5070 
 | **No MTP (`k=0`), 22 CPU MoE layers** | 3.8 ms | 8.4 ms (`0.302 GB / 35.8`) | 12.2 ms | **~82 tok/s** |
 | **MTP `k=1` (est. `a=1.75`), 26 CPU MoE** | 4.8 ms | 19.6 ms (union `1.97×`) | 24.4 ms | **~72 tok/s** *(beats k=0 only if `a > 1.8`)* |
 | **MTP `k=2` (est. `a=2.40`), 26 CPU MoE** | 5.7 ms | 28.9 ms (union `2.91×`) | 34.6 ms | **~69 tok/s** *(beats k=0 only if `a > 2.6`, e.g., code)* |
-| **If DOCP 3600 enabled (~48 GB/s RAM), 22 CPU MoE** | 3.8 ms | 6.3 ms | 10.1 ms | **~99 tok/s** |
+| **If DOCP 3200 enabled (~43 GB/s RAM), 22 CPU MoE** | 3.8 ms | 7.0 ms | 10.8 ms | **~92 tok/s** |
 
 ### Key Physics Insights Before Touching Any Flag
 1. **CPU MoE layer count (`--n-cpu-moe`) is the #1 lever:** Every MoE layer moved from DDR4-2666 to RTX 5070 GDDR7 saves **~0.38 ms/token** (~3–4% speedup per layer!). We want `--n-cpu-moe` as *low* as safely fits in 12 GB VRAM (~10.5–11.0 GiB ceiling with safe Windows headroom).

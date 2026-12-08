@@ -38,7 +38,7 @@ Never trust spec sheets — real memory bandwidth and FP16 GEMM throughput were 
   - **Measured D2D VRAM copy bandwidth:** **620.81 GB/s** (92.4% of 672 GB/s spec)
   - **Measured FP16 Tensor Core GEMM (FP32 accum):** **62.08 TFLOPS** (`4096³`), **64.87 TFLOPS** (`8192³`) @ 2,842 MHz / 41°C
 - **CPU:** AMD **Ryzen 7 5700X3D** (8C / 16T, 96 MB L3 3D V-Cache, AVX2)
-- **RAM:** **32 GB DDR4-2666** (`2×16 GB`, kit `16GF2X08QFHH36-135-K` rated 3600 MT/s running at 2666 JEDEC)
+- **RAM:** **32 GB DDR4-2666** (`2×16 GB`, kit `16GF2X08QFHH36-135-K`, DDR4-3200 low-CL XMP kit currently running at 2666 JEDEC)
   - **Measured copy bandwidth (512 MiB buffer > L3):** **35.82 GB/s** (1T) / **33.66 GB/s** (8T)
 - **Storage:** **K7000-2TB NVMe SSD** (PCIe 4.0 — hosts model + lazy/direct-I/O 10.73 GiB Engram table)
 - **OS:** Windows 10/11 x64 (AC desktop power, idle host, single GPU job at a time)
@@ -124,7 +124,7 @@ All scripts are Windows PowerShell scripts designed to coexist cleanly with gami
 ---
 
 ## Remaining Headroom & Limitations
-- **Free BIOS upgrade (not yet applied):** This PC's DDR4-3600 kit (`16GF2X08QFHH36-135-K`) ran at stock **2666 MT/s** throughout all tests. Enabling **DOCP / XMP** (`2666 → 3600 MT/s`, +35% host RAM bandwidth) should add another **~20–30%** to `llama.cpp` (~65–72 tok/s) and **~5–10%** to Strata's remaining CPU misses.
+- **Free BIOS upgrade (not yet applied):** This PC's DDR4-3200 low-CL XMP kit (`16GF2X08QFHH36-135-K`) ran at stock **2666 MT/s** throughout all tests. Enabling **DOCP / XMP** (`2666 → 3200 MT/s`, +20% host RAM bandwidth + tighter timings) should add another **~15–20%** to `llama.cpp` (~63–67 tok/s) and a small boost to Strata's remaining CPU misses.
 - **Not verified:** Multi-user concurrency (`cN > 1`), multimodal image/video inputs (`--vision`), and thinking-enabled long reasoning chains.
 - **Methodology credit:** Optimization workflow, ceiling calculations, noise-controlled A/B brackets, and qualification gates followed [`sybil-solutions/inference-optimisation-skill`](https://github.com/sybil-solutions/inference-optimisation-skill).
 
